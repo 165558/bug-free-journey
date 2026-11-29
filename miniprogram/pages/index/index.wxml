@@ -1,0 +1,126 @@
+<view class="page">
+  <!-- 顶部 -->
+  <view class="topbar">
+    <view class="brand">
+      <view class="logo">⏳</view>
+      <view class="brand-text">
+        <view class="title">时间价值账本</view>
+        <view class="sub">把专注时间，换算成看得见的资产</view>
+      </view>
+    </view>
+    <view class="rate">
+      <text class="rate-label">时薪 ¥</text>
+      <input class="rate-input" type="digit" value="{{rate}}" bindinput="onRateInput" />
+      <text class="rate-unit">/时</text>
+    </view>
+  </view>
+
+  <!-- 计时器 -->
+  <view class="card timer-card">
+    <view class="cat-row">
+      <view
+        wx:for="{{cats}}"
+        wx:key="name"
+        class="cat {{selectedCat === item.name ? 'active' : ''}}"
+        style="{{selectedCat === item.name ? 'background:' + item.bg + ';border-color:' + item.color + ';color:' + item.color : ''}}"
+        data-cat="{{item.name}}"
+        bindtap="onSelectCat"
+      >{{item.name}}</view>
+    </view>
+
+    <view class="clock">{{clockText}}</view>
+    <view class="clock-sub">{{statusText}}</view>
+
+    <input
+      class="note"
+      type="text"
+      maxlength="40"
+      placeholder="给这段时间写个备注（可选）"
+      placeholder-class="ph"
+      value="{{note}}"
+      bindinput="onNoteInput"
+    />
+
+    <view class="btn-row">
+      <view class="btn primary" bindtap="onToggleTimer">{{startLabel}}</view>
+      <view class="btn ghost {{canFinish ? '' : 'disabled'}}" bindtap="onFinish">结束并记录</view>
+      <view class="btn ghost {{canReset ? '' : 'disabled'}}" bindtap="onReset">重置</view>
+    </view>
+  </view>
+
+  <!-- 今日概览 -->
+  <view class="card">
+    <view class="card-head"><text class="h2">今日概览</text></view>
+    <view class="kpi-grid">
+      <view class="kpi"><text class="kpi-label">今日专注</text><text class="kpi-val">{{todayHuman}}</text></view>
+      <view class="kpi"><text class="kpi-label">今日时间价值</text><text class="kpi-val money">{{todayMoney}}</text></view>
+      <view class="kpi"><text class="kpi-label">本周专注</text><text class="kpi-val">{{weekHuman}}</text></view>
+      <view class="kpi"><text class="kpi-label">本周时间资产</text><text class="kpi-val money">{{weekMoney}}</text></view>
+      <view class="kpi"><text class="kpi-label">累计时长</text><text class="kpi-val">{{allHuman}}</text></view>
+      <view class="kpi"><text class="kpi-label">连续专注</text><text class="kpi-val">{{streak}} 天</text></view>
+    </view>
+  </view>
+
+  <!-- 近7天趋势 -->
+  <view class="card">
+    <view class="card-head">
+      <text class="h2">近 7 天专注趋势</text>
+      <text class="muted">{{trendTotal}}</text>
+    </view>
+    <view class="trend">
+      <view class="trend-col" wx:for="{{trend}}" wx:key="key">
+        <view class="trend-bar-wrap">
+          <text class="trend-val" wx:if="{{item.minutes > 0}}">{{item.minutes}}m</text>
+          <view class="trend-bar {{item.isToday ? 'today' : ''}}" style="height:{{item.height}}%"></view>
+        </view>
+        <text class="trend-label {{item.isToday ? 'today-label' : ''}}">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 类别分布 -->
+  <view class="card">
+    <view class="card-head"><text class="h2">类别分布</text><text class="muted">全部记录</text></view>
+    <view wx:if="{{dist.length === 0}}" class="empty-mini">还没有记录，开始专注后这里会出现分布</view>
+    <view wx:for="{{dist}}" wx:key="name" class="dist-row">
+      <view class="dist-head">
+        <view class="dot" style="background:{{item.color}}"></view>
+        <text class="dist-name">{{item.name}}</text>
+        <text class="dist-val">{{item.human}} · {{item.pct}}%</text>
+      </view>
+      <view class="dist-track">
+        <view class="dist-fill" style="width:{{item.pct}}%;background:{{item.color}}"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 记录 -->
+  <view class="card">
+    <view class="card-head">
+      <text class="h2">专注记录</text>
+      <view class="head-actions">
+        <text class="muted">{{records.length}} 条</text>
+        <view class="mini-btn danger" bindtap="onClear">清空</view>
+      </view>
+    </view>
+
+    <view wx:if="{{records.length === 0}}" class="empty">
+      <view class="empty-icon">📒</view>
+      <text class="muted">账本还是空的，开始第一次专注吧</text>
+    </view>
+
+    <view wx:for="{{records}}" wx:key="id" class="record">
+      <view class="rec-main">
+        <view class="rec-top">
+          <text class="rec-dur">{{item.duration}}</text>
+          <text class="badge" style="background:{{item.bg}};color:{{item.color}}">{{item.cat}}</text>
+        </view>
+        <view class="rec-sub">{{item.dateLabel}} · {{item.timeRange}}{{item.noteText}}</view>
+      </view>
+      <text class="rec-money">{{item.money}}</text>
+      <view class="rec-del" data-id="{{item.id}}" catchtap="onDelete">✕</view>
+    </view>
+  </view>
+
+  <view class="foot">数据仅保存在本机 · 无需登录</view>
+</view>
