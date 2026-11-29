@@ -50,6 +50,7 @@ export default function Trend() {
 
   const summary = summarize(records)
   const week = buildLast7(records)
+  const weekCount = week.filter((cell) => cell.hasRecord).length
   const recent = records.slice(0, 21)
 
   return (
@@ -73,7 +74,7 @@ export default function Trend() {
         </View>
       </View>
 
-      <View className='section-title'>最近 7 天</View>
+      <View className='section-title'>最近 7 天 · 已记录 {weekCount}/7 天</View>
       <View className='chart'>
         {week.map((cell) => (
           <View className='chart-col' key={cell.date}>

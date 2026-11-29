@@ -60,9 +60,12 @@ export default function Index() {
   return (
     <View className='page'>
       <View className='header'>
-        <View className='header-date'>
-          <Text className='header-day'>{shortDate(today)}</Text>
-          <Text className='header-week'>{weekdayLabel(today)}</Text>
+        <View className='header-top'>
+          <View className='header-date'>
+            <Text className='header-day'>{shortDate(today)}</Text>
+            <Text className='header-week'>{weekdayLabel(today)}</Text>
+          </View>
+          {saved && <View className='saved-badge'>今天已记录</View>}
         </View>
         <Text className='header-title'>今天的心情，是什么天气？</Text>
       </View>
@@ -81,6 +84,7 @@ export default function Index() {
           <View
             key={item.key}
             className={`chip ${weather === item.key ? 'chip-on' : ''}`}
+            hoverClass='chip-hover'
             onClick={() => setWeather(item.key)}
           >
             <View className='chip-dot' style={{ background: item.color }} />

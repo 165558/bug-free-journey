@@ -50,6 +50,7 @@ function WeatherIcon({ weather }: { weather: WeatherKey }) {
 
 export default function Bottle({ weather }: BottleProps) {
   const meta = getWeather(weather)
+  const level = 42 + meta.score * 8
 
   return (
     <View className='bottle-scene'>
@@ -61,7 +62,7 @@ export default function Bottle({ weather }: BottleProps) {
         <View className='bottle-cork' />
         <View className='bottle-neck' />
         <View className='bottle-body'>
-          <View className={`bottle-liquid liquid-${weather}`}>
+          <View className={`bottle-liquid liquid-${weather}`} style={{ height: `${level}%` }}>
             <View className='liquid-top' />
           </View>
           <View className='bubbles'>

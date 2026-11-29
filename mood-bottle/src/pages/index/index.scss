@@ -5,6 +5,7 @@
   background: radial-gradient(circle at 50% 0%, #1d2748 0%, #0e1322 46%, #0a0e19 100%);
   display: flex;
   flex-direction: column;
+  animation: page-in 0.5s ease both;
 }
 
 .header {
@@ -13,10 +14,25 @@
   margin-bottom: 8rpx;
 }
 
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10rpx;
+}
+
+.saved-badge {
+  font-size: 20rpx;
+  color: #ffd36b;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  background: rgba(255, 211, 107, 0.14);
+  border: 2rpx solid rgba(255, 211, 107, 0.35);
+}
+
 .header-date {
   display: flex;
   align-items: baseline;
-  margin-bottom: 10rpx;
 }
 
 .header-day {
@@ -82,6 +98,10 @@
   background: rgba(255, 255, 255, 0.14);
   border-color: rgba(255, 255, 255, 0.5);
   box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.3);
+}
+
+.chip-hover {
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .chip-dot {
@@ -184,4 +204,15 @@
   font-size: 34rpx;
   color: #8f9cbd;
   margin-left: 10rpx;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(18rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
