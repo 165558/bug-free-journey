@@ -1,0 +1,162 @@
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 36rpx 40rpx 80rpx;
+  background: radial-gradient(circle at 50% 0%, #1d2748 0%, #0e1322 46%, #0a0e19 100%);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  padding: 34rpx 20rpx;
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2rpx solid rgba(255, 255, 255, 0.08);
+}
+
+.summary-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.summary-num {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #eef3ff;
+}
+
+.summary-label {
+  font-size: 22rpx;
+  color: #8f9cbd;
+  margin-top: 10rpx;
+}
+
+.summary-divider {
+  width: 2rpx;
+  height: 64rpx;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.section-title {
+  margin-top: 44rpx;
+  margin-bottom: 24rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #d7dff2;
+  letter-spacing: 1rpx;
+}
+
+.chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 26rpx 22rpx 18rpx;
+  border-radius: 26rpx;
+  background: rgba(255, 255, 255, 0.04);
+  border: 2rpx solid rgba(255, 255, 255, 0.07);
+}
+
+.chart-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bar-track {
+  height: 180rpx;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.bar {
+  width: 34rpx;
+  border-radius: 12rpx 12rpx 6rpx 6rpx;
+  transition: height 0.3s ease;
+}
+
+.bar-empty {
+  background: #2b3350 !important;
+  height: 12rpx !important;
+  opacity: 0.7;
+}
+
+.bar-week {
+  margin-top: 14rpx;
+  font-size: 22rpx;
+  color: #7d89a8;
+}
+
+.empty {
+  padding: 70rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  color: #c3cde4;
+}
+
+.empty-tip {
+  font-size: 24rpx;
+  color: #6b7797;
+  margin-top: 14rpx;
+}
+
+.record-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.record {
+  display: flex;
+  align-items: flex-start;
+  padding: 26rpx 24rpx;
+  margin-bottom: 18rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 255, 255, 0.04);
+  border: 2rpx solid rgba(255, 255, 255, 0.06);
+}
+
+.record-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  margin-top: 8rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.record-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.record-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.record-date {
+  font-size: 26rpx;
+  color: #c3cde4;
+}
+
+.record-weather {
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.record-note {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #8f9cbd;
+  line-height: 1.6;
+}

@@ -1,0 +1,440 @@
+.bottle-scene {
+  position: relative;
+  width: 100%;
+  height: 440rpx;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 24rpx;
+  box-sizing: border-box;
+}
+
+.bottle-glow {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 360rpx;
+  height: 360rpx;
+  margin-left: -180rpx;
+  margin-top: -180rpx;
+  border-radius: 50%;
+  opacity: 0.55;
+  transition: background 0.4s ease;
+}
+
+.bottle {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: bottle-float 5s ease-in-out infinite;
+}
+
+.bottle-cork {
+  width: 92rpx;
+  height: 34rpx;
+  border-radius: 14rpx 14rpx 8rpx 8rpx;
+  background: linear-gradient(180deg, #cf9c66 0%, #a9773f 100%);
+  box-shadow: inset 0 -4rpx 6rpx rgba(0, 0, 0, 0.18);
+}
+
+.bottle-neck {
+  width: 104rpx;
+  height: 46rpx;
+  border-left: 4rpx solid rgba(255, 255, 255, 0.34);
+  border-right: 4rpx solid rgba(255, 255, 255, 0.34);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
+  box-sizing: border-box;
+}
+
+.bottle-body {
+  position: relative;
+  width: 300rpx;
+  height: 316rpx;
+  border-radius: 46rpx 46rpx 74rpx 74rpx;
+  border: 4rpx solid rgba(255, 255, 255, 0.32);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.05) 40%, rgba(255, 255, 255, 0.14) 100%);
+  overflow: hidden;
+  box-shadow: inset 0 0 40rpx rgba(255, 255, 255, 0.16), 0 18rpx 50rpx rgba(0, 0, 0, 0.35);
+}
+
+.bottle-liquid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 62%;
+  transition: background 0.4s ease, height 0.4s ease;
+}
+
+.liquid-top {
+  position: absolute;
+  top: -14rpx;
+  left: -6%;
+  width: 112%;
+  height: 30rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  opacity: 0.6;
+}
+
+.liquid-sunny {
+  background: linear-gradient(180deg, #ffd979 0%, #ffb43d 100%);
+}
+.liquid-partly {
+  background: linear-gradient(180deg, #a9dcf7 0%, #68b9e8 100%);
+}
+.liquid-cloudy {
+  background: linear-gradient(180deg, #b0bccb 0%, #8592a3 100%);
+}
+.liquid-snowy {
+  background: linear-gradient(180deg, #d8ecf8 0%, #a9d3e9 100%);
+}
+.liquid-rainy {
+  background: linear-gradient(180deg, #84b6e0 0%, #4e86bd 100%);
+}
+.liquid-stormy {
+  background: linear-gradient(180deg, #9a8ae8 0%, #6c5cc9 100%);
+}
+
+.bubbles {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+}
+
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  animation: bubble-rise 6s ease-in infinite;
+}
+
+.b1 {
+  width: 12rpx;
+  height: 12rpx;
+  left: 60rpx;
+  bottom: 30rpx;
+  animation-delay: 0.2s;
+}
+.b2 {
+  width: 8rpx;
+  height: 8rpx;
+  left: 180rpx;
+  bottom: 60rpx;
+  animation-delay: 1.6s;
+}
+.b3 {
+  width: 16rpx;
+  height: 16rpx;
+  left: 230rpx;
+  bottom: 20rpx;
+  animation-delay: 2.8s;
+}
+.b4 {
+  width: 10rpx;
+  height: 10rpx;
+  left: 120rpx;
+  bottom: 90rpx;
+  animation-delay: 4s;
+}
+
+.bottle-shine {
+  position: absolute;
+  top: 18rpx;
+  left: 34rpx;
+  width: 44rpx;
+  height: 190rpx;
+  border-radius: 40rpx;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  transform: rotate(16deg);
+  opacity: 0.7;
+}
+
+.bottle-shadow {
+  position: absolute;
+  bottom: 6rpx;
+  left: 50%;
+  width: 300rpx;
+  height: 44rpx;
+  margin-left: -150rpx;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 72%);
+}
+
+/* ---------- 天气图标 ---------- */
+.wi {
+  position: absolute;
+  left: 50%;
+  top: 36%;
+  width: 190rpx;
+  height: 160rpx;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+
+/* 晴天 */
+.wi-sunny {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sun-core {
+  width: 108rpx;
+  height: 108rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 34%, #fff4c2 0%, #ffd35e 52%, #ffb02e 100%);
+  box-shadow: 0 0 36rpx rgba(255, 196, 72, 0.9);
+  animation: sun-pulse 3.2s ease-in-out infinite;
+}
+
+.sun-halo {
+  position: absolute;
+  width: 158rpx;
+  height: 158rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 214, 110, 0.55);
+  animation: sun-pulse 3.2s ease-in-out infinite;
+}
+
+/* 云 */
+.cloud {
+  position: absolute;
+  left: 50%;
+  bottom: 26rpx;
+  width: 190rpx;
+  height: 100rpx;
+  margin-left: -95rpx;
+}
+
+.cloud-p {
+  position: absolute;
+  bottom: 0;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #f2f7fc 0%, #cedbe8 100%);
+}
+
+.p1 {
+  width: 92rpx;
+  height: 92rpx;
+  left: 6rpx;
+}
+.p2 {
+  width: 118rpx;
+  height: 118rpx;
+  left: 56rpx;
+  bottom: 6rpx;
+}
+.p3 {
+  width: 84rpx;
+  height: 84rpx;
+  left: 128rpx;
+  bottom: 2rpx;
+}
+
+.cloud-base {
+  position: absolute;
+  bottom: 0;
+  left: 18rpx;
+  width: 156rpx;
+  height: 46rpx;
+  border-radius: 30rpx;
+  background: linear-gradient(180deg, #e7eef6 0%, #c7d5e3 100%);
+}
+
+/* 多云：云后露一点太阳 */
+.peek-sun {
+  position: absolute;
+  top: 30rpx;
+  left: 108rpx;
+  width: 74rpx;
+  height: 74rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #fff3bd, #ffc945);
+  box-shadow: 0 0 24rpx rgba(255, 197, 69, 0.8);
+}
+
+/* 雨滴 */
+.drops {
+  position: absolute;
+  left: 50%;
+  bottom: -6rpx;
+  width: 150rpx;
+  height: 70rpx;
+  margin-left: -75rpx;
+}
+
+.drop {
+  position: absolute;
+  width: 12rpx;
+  height: 30rpx;
+  border-radius: 2rpx 50% 50% 50%;
+  background: #8fc6ef;
+  transform: rotate(38deg);
+  animation: drop-fall 1.6s linear infinite;
+}
+
+.d1 {
+  left: 24rpx;
+  top: 0;
+  animation-delay: 0s;
+}
+.d2 {
+  left: 70rpx;
+  top: 18rpx;
+  animation-delay: 0.4s;
+}
+.d3 {
+  left: 116rpx;
+  top: 4rpx;
+  animation-delay: 0.9s;
+}
+
+/* 闪电 */
+.bolt {
+  position: absolute;
+  left: 50%;
+  bottom: -10rpx;
+  width: 24rpx;
+  height: 78rpx;
+  margin-left: -12rpx;
+  background: linear-gradient(180deg, #fff4a8 0%, #ffd21e 100%);
+  border-radius: 6rpx;
+  transform: skewX(-16deg);
+  box-shadow: 0 0 20rpx rgba(255, 224, 102, 0.9);
+  animation: bolt-flash 2.4s ease-in-out infinite;
+}
+
+/* 雪 */
+.wi-snowy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flake {
+  position: absolute;
+  width: 30rpx;
+  height: 30rpx;
+  animation: snow-drift 3.6s ease-in-out infinite;
+}
+
+.flake::before,
+.flake::after {
+  content: '';
+  position: absolute;
+  background: #eaf6ff;
+  border-radius: 4rpx;
+  box-shadow: 0 0 8rpx rgba(234, 246, 255, 0.8);
+}
+
+.flake::before {
+  left: 0;
+  top: 12rpx;
+  width: 30rpx;
+  height: 6rpx;
+}
+
+.flake::after {
+  left: 12rpx;
+  top: 0;
+  width: 6rpx;
+  height: 30rpx;
+}
+
+.f1 {
+  left: 24rpx;
+  top: 34rpx;
+  animation-delay: 0s;
+}
+.f2 {
+  left: 108rpx;
+  top: 12rpx;
+  animation-delay: 0.8s;
+}
+.f3 {
+  left: 150rpx;
+  top: 60rpx;
+  animation-delay: 1.6s;
+}
+.f4 {
+  left: 60rpx;
+  top: 86rpx;
+  animation-delay: 2.2s;
+}
+
+@keyframes bottle-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12rpx);
+  }
+}
+
+@keyframes bubble-rise {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-190rpx);
+    opacity: 0;
+  }
+}
+
+@keyframes sun-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.85;
+  }
+}
+
+@keyframes drop-fall {
+  0% {
+    transform: translateY(-4rpx) rotate(38deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(46rpx) rotate(38deg);
+    opacity: 0;
+  }
+}
+
+@keyframes bolt-flash {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes snow-drift {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(14rpx) rotate(90deg);
+    opacity: 1;
+  }
+}
