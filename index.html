@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>时间价值账本 · TimeWorth</title>
+<meta name="description" content="时间价值账本：记录专注时间，按你的时薪换算成时间资产，查看专注数据看板。" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">⏳</div>
+    <div class="brand-text">
+      <h1>时间价值账本</h1>
+      <p>把专注时间，换算成看得见的资产</p>
+    </div>
+  </div>
+  <div class="rate-box">
+    <label for="rateInput">我的时薪</label>
+    <div class="rate-input">
+      <span>¥</span>
+      <input id="rateInput" type="number" min="0" step="1" inputmode="decimal" value="80" />
+      <span class="unit">/时</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="row row-top">
+    <!-- 计时器 -->
+    <div class="card timer-card">
+      <div class="card-head">
+        <h2>专注计时</h2>
+        <span class="pill" id="statusPill">未开始</span>
+      </div>
+
+      <div class="cat-row" id="catRow">
+        <button class="cat active" data-cat="工作" style="--c:#5b8cff">工作</button>
+        <button class="cat" data-cat="学习" style="--c:#2fd6a5">学习</button>
+        <button class="cat" data-cat="创作" style="--c:#ffb454">创作</button>
+        <button class="cat" data-cat="运动" style="--c:#ff6b9d">运动</button>
+        <button class="cat" data-cat="其他" style="--c:#9aa4bf">其他</button>
+      </div>
+
+      <div class="clock" id="clock">00:00:00</div>
+      <div class="clock-sub" id="clockSub">选择类别，点击开始专注</div>
+
+      <input id="noteInput" class="note" type="text" maxlength="40" placeholder="给这段时间写个备注（可选）" />
+
+      <div class="btn-row">
+        <button id="startBtn" class="btn primary">开始</button>
+        <button id="finishBtn" class="btn ghost" disabled>结束并记录</button>
+        <button id="resetBtn" class="btn ghost" disabled>重置</button>
+      </div>
+      <p class="tip">💡 每次结束会自动存入账本，并按 <span id="tipRate">80</span> 元/时计入时间资产。</p>
+    </div>
+
+    <!-- 总览 -->
+    <div class="card kpi-card">
+      <div class="card-head"><h2>今日概览</h2></div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <span class="kpi-label">今日专注</span>
+          <strong id="kpiToday">0m</strong>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">今日时间价值</span>
+          <strong id="kpiTodayMoney" class="money">¥0</strong>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">本周专注</span>
+          <strong id="kpiWeek">0h</strong>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">本周时间资产</span>
+          <strong id="kpiWeekMoney" class="money">¥0</strong>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">累计时长</span>
+          <strong id="kpiAll">0h</strong>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">连续专注</span>
+          <strong id="kpiStreak">0 天</strong>
+        </div>
+      </div>
+      <div class="goal">
+        <div class="goal-head">
+          <span>今日目标</span>
+          <span id="goalText">0 / 120 分钟</span>
+        </div>
+        <div class="goal-track"><div class="goal-fill" id="goalFill"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row row-charts">
+    <div class="card">
+      <div class="card-head">
+        <h2>近 7 天专注趋势</h2>
+        <span class="muted" id="trendTotal"></span>
+      </div>
+      <div class="chart" id="trendChart"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>类别分布</h2><span class="muted">全部记录</span></div>
+      <div class="ring-wrap">
+        <div class="ring" id="ringChart"></div>
+        <ul class="legend" id="legend"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card records">
+    <div class="card-head">
+      <h2>专注记录</h2>
+      <div class="records-actions">
+        <span class="muted" id="recordCount">0 条</span>
+        <button id="exportBtn" class="btn small">导出 CSV</button>
+        <button id="clearBtn" class="btn small danger">清空</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>日期</th><th>时段</th><th>时长</th><th>类别</th><th>备注</th><th>时间价值</th><th></th></tr>
+        </thead>
+        <tbody id="recordBody"></tbody>
+      </table>
+      <div class="empty" id="emptyState">
+        <div class="empty-icon">📒</div>
+        <p>账本还是空的，开始第一次专注吧</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>时间价值账本 · TimeWorth</span>
+    <span>数据仅保存在本机浏览器 · 无需登录</span>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

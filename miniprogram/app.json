@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "时间价值账本",
+    "navigationBarBackgroundColor": "#0e1015",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0e1015",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
